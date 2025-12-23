@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from '@rstest/core'
+import { Task } from '../src/domain/Task'
 import { TaskService } from '../src/domain/TaskService'
 import { InMemoryTaskRepository } from '../src/infrastructure/InMemoryTaskRepository'
 
@@ -43,5 +44,9 @@ describe('TaskService', () => {
     service.delete(task.id)
 
     expect(service.getAll).toHaveLength(0)
+  })
+
+  it('cannot create task with empty title', () => {
+    expect(() => new Task('1', '')).toThrow('Task title cannot be empty')
   })
 })
